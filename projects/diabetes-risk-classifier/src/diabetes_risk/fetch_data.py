@@ -17,7 +17,12 @@ OPENML_URL = "https://www.openml.org/d/37"
 
 def fetch(output_dir: Path) -> tuple[Path, Path]:
     """Fetch OpenML dataset 37 and save its normalized CSV plus provenance."""
-    dataset = fetch_openml(data_id=OPENML_DATA_ID, as_frame=True)
+    try:
+        dataset = fetch_openml(data_id=OPENML_DATA_ID, as_frame=True)
+    except Exception as error:
+        raise RuntimeError(
+            f"Failed to fetch OpenML dataset {OPENML_DATA_ID} from {OPENML_URL}."
+        ) from error
     dataframe = normalize_openml_diabetes(dataset.data, dataset.target)
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "openml-37-diabetes.csv"

@@ -1,6 +1,7 @@
 import json
 
 import pandas as pd
+import pytest
 
 from diabetes_risk.schema import REQUIRED_COLUMNS
 from diabetes_risk.train import train
@@ -31,3 +32,10 @@ def test_train_writes_a_model_and_metrics(tmp_path) -> None:
     assert (output_dir / "model.joblib").is_file()
     assert json.loads((output_dir / "metadata.json").read_text()) == metadata
     assert set(metadata["metrics"]) == {"accuracy", "precision", "recall", "roc_auc"}
+
+
+def test_train_reports_a_missing_input_file(tmp_path) -> None:
+    input_path = tmp_path / "missing.csv"
+
+    with pytest.raises(FileNotFoundError, match="Training data file not found"):
+        train(input_path, tmp_path / "artifacts")

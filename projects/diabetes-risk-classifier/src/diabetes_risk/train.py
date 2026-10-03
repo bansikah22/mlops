@@ -21,7 +21,14 @@ RANDOM_STATE = 42
 
 def train(input_path: Path, output_dir: Path) -> dict[str, object]:
     """Train a reproducible model and return its recorded metadata."""
-    dataframe = validate_training_data(pd.read_csv(input_path))
+    try:
+        dataframe = validate_training_data(pd.read_csv(input_path))
+    except FileNotFoundError as error:
+        raise FileNotFoundError(f"Training data file not found: {input_path}") from error
+    except PermissionError as error:
+        raise PermissionError(f"Training data file is not readable: {input_path}") from error
+    except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError) as error:
+        raise ValueError(f"Failed to parse training data file: {input_path}") from error
     features = dataframe[FEATURE_COLUMNS]
     target = dataframe[TARGET_COLUMN]
     x_train, x_test, y_train, y_test = train_test_split(

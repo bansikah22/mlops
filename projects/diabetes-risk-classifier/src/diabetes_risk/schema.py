@@ -72,5 +72,12 @@ def normalize_openml_diabetes(
     normalized = features.loc[:, list(OPENML_FEATURE_COLUMNS)].rename(
         columns=OPENML_FEATURE_COLUMNS
     )
-    normalized[TARGET_COLUMN] = target.map(OPENML_TARGET_VALUES)
+    mapped_target = target.map(OPENML_TARGET_VALUES)
+    if mapped_target.isna().any():
+        unexpected_values = target[mapped_target.isna()].unique().tolist()
+        raise ValueError(
+            f"Unexpected OpenML target values: {unexpected_values}; "
+            f"expected {list(OPENML_TARGET_VALUES)}"
+        )
+    normalized[TARGET_COLUMN] = mapped_target
     return validate_training_data(normalized)

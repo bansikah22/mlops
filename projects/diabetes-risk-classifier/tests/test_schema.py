@@ -43,3 +43,13 @@ def test_normalize_openml_diabetes_maps_source_fields_and_target() -> None:
 
     assert result.columns.tolist() == REQUIRED_COLUMNS
     assert result.iloc[0]["Outcome"] == 1
+
+
+def test_normalize_openml_diabetes_rejects_unknown_target_values() -> None:
+    features = pd.DataFrame(
+        [[6, 148, 72, 35, 0, 33.6, 0.627, 50]],
+        columns=["preg", "plas", "pres", "skin", "insu", "mass", "pedi", "age"],
+    )
+
+    with pytest.raises(ValueError, match="Unexpected OpenML target values"):
+        normalize_openml_diabetes(features, pd.Series(["unknown"]))
