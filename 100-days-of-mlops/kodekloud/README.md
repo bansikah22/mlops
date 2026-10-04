@@ -4,7 +4,9 @@ Progress and original solutions for the KodeKloud course.
 
 | Day | Topic | Status | Solution |
 | --- | --- | --- | --- |
-| 001 | To be added | Not started | - |
+| 001 | Create a Python Virtual Environment for ML | Completed | [Solution](Day001%20-%20Create%20a%20Python%20Virtual%20Environment%20for%20ML/solution.md) |
 
-Create each solution as `day-###-short-topic/`, beginning with its own
-`README.md`. Update this index when an exercise is started or completed.
+Create each solution in a human-readable `Day### - Exercise Title/` directory
+containing `solution.md`. The walkthrough must cover the concepts, exact
+commands, verification, cleanup where relevant, and useful references. Update
+this index after validating each lab.
