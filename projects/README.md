@@ -8,6 +8,8 @@ the [project template](../templates/project/README.md) as its starting point.
 - [Diabetes Risk Classifier](diabetes-risk-classifier/README.md): an educational
 	binary-classification pipeline with training, evaluation, API serving, and
 	Docker packaging.
+- [Hello-World MLOps](hello-world-mlops/README.md): a compact Iris classifier
+  showing training, persisted artifacts, CLI and API inference, Docker, and CI.
 
 Recommended project directories use kebab-case, for example
 `projects/customer-churn-serving/`.
