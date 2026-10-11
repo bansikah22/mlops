@@ -6,10 +6,11 @@ Progress and original solutions for the KodeKloud course.
 | --- | --- | --- | --- |
 | 001 | Create a Python Virtual Environment for ML | Completed | [Solution](Day001%20-%20Create%20a%20Python%20Virtual%20Environment%20for%20ML/solution.md) |
 | 002 | Fix a Broken JupyterLab Server Configuration | Completed | [Solution](Day002%20-%20Fix%20a%20Broken%20JupyterLab%20Server%20Configuration/solution.md) |
-| 003 | Fix a Broken uv Lockfile Specification | Ready to validate | [Solution](Day003%20-%20Fix%20a%20Broken%20uv%20Lockfile%20Specification/solution.md) |
-| 004 | Add a .gitignore and Untrack Committed Artifacts | Ready to validate | [Solution](Day004%20-%20Add%20a%20Gitignore%20and%20Untrack%20Committed%20Artifacts/solution.md) |
-| 005 | Fix a Broken ML Workflow Makefile | Ready to validate | [Solution](Day005%20-%20Fix%20a%20Broken%20ML%20Workflow%20Makefile/solution.md) |
+| 003 | Fix a Broken uv Lockfile Specification | Completed| [Solution](Day003%20-%20Fix%20a%20Broken%20uv%20Lockfile%20Specification/solution.md) |
+| 004 | Add a .gitignore and Untrack Committed Artifacts | Completed | [Solution](Day004%20-%20Add%20a%20Gitignore%20and%20Untrack%20Committed%20Artifacts/solution.md) |
 | 005 | Fix a Broken ML Workflow Makefile | Completed | [Solution](Day005%20-%20Fix%20a%20Broken%20ML%20Workflow%20Makefile/solution.md) |
+| 006 | Fix a Broken Ruff and Black Configuration | Completed | [Solution](Day006%20-%20Fix%20a%20Broken%20Ruff%20and%20Black%20Configuration/solution.md) |
+| 007 | Test and Package the Fraud-Detection Module | Completed | [Solution](Day007%20-%20Test%20and%20Package%20the%20Fraud-Detection%20Module/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
