@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: employee-attrition-config
+  namespace: employee-attrition
+data:
+  MODEL_PATH: /app/artifacts/attrition_model.joblib

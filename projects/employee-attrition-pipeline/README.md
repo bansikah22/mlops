@@ -57,6 +57,8 @@ flowchart LR
 | `uvicorn` | Runs the FastAPI application locally and later in a container. |
 | `pytest` | Verifies the data contract and generated model artifacts. |
 | `Docker` | Builds a reproducible API image with its own model artifact and an unprivileged runtime user. |
+| `Kubernetes` | Keeps desired API replicas running, checks their health, and exposes them behind one stable Service address. |
+| `kind` | Provides a local Kubernetes cluster for validating the deployment workflow. |
 
 ## Prerequisites
 
@@ -144,6 +146,83 @@ pushes that change this project. It has two sequential checks:
 Reusing the script matters: a pull request is checked using the same container
 behavior that developers run before they open it. The workflow has read-only
 repository permissions and does not publish an image or expose credentials.
+
+## Kubernetes Serving
+
+**Model serving** is the runtime phase after training: a client sends feature
+values to a stable prediction endpoint, the service loads the already-trained
+model artifact, applies the saved preprocessing pipeline, and returns a
+prediction. Training creates a versioned artifact; serving makes that artifact
+available for low-latency, repeatable inference. They are separate concerns so
+the API does not retrain the model on every request.
+
+This project packages the deterministic artifact into the Docker image. In a
+production system, the image would normally identify a model version in a
+registry or artifact store rather than train while building. This learning
+approach keeps the deployment self-contained and offline-capable.
+
+```mermaid
+flowchart LR
+      A[Prediction client] --> B[ClusterIP Service]
+      B --> C[FastAPI pod 1]
+      B --> D[FastAPI pod 2]
+      C --> E[Saved sklearn pipeline]
+      D --> E
+      F[Readiness and liveness probes] --> C
+      F --> D
+```
+
+The manifests in [k8s](k8s) define the runtime contract:
+
+- The `Deployment` declares two identical API Pods. Kubernetes recreates a Pod
+   that fails its liveness check and sends requests only to Pods that pass the
+   readiness check.
+- The `Service` gives the Pods one stable internal DNS name and spreads traffic
+   across ready replicas. A client does not need to track individual Pod IPs.
+- The `ConfigMap` supplies `MODEL_PATH` outside the image configuration.
+- The Pods run as the image's explicit non-root UID/GID (`100`/`101`), disable
+   privilege escalation, drop Linux capabilities, use a read-only root
+   filesystem, and do not receive a service-account token because this API does
+   not call the Kubernetes API.
+- Resource requests help the scheduler reserve capacity; limits prevent one
+   replica from consuming unbounded CPU or memory.
+
+### Run Locally with kind
+
+The manifest uses `imagePullPolicy: Never` because a local kind node cannot
+pull a developer's Docker image. The smoke script builds the image and imports
+it into the active kind cluster before applying Kubernetes resources.
+
+```bash
+cd projects/employee-attrition-pipeline
+sh scripts/kind-smoke-test.sh
+```
+
+The active context must be a kind context such as `kind-my-cluster`. The script
+waits for the rollout, displays the Service endpoint slice, opens a temporary
+local port-forward on `18001`, waits for it to accept connections, verifies
+`GET /health`, sends a prediction to the Service, and removes the port-forward.
+The namespace remains available for inspection:
+
+```bash
+kubectl get all --namespace employee-attrition
+kubectl get pods --namespace employee-attrition
+kubectl logs deployment/employee-attrition-api --namespace employee-attrition
+```
+
+Remove only the learning deployment when the kind cluster is shared with other
+workloads:
+
+```bash
+kubectl delete -k k8s
+```
+
+When the cluster was created solely for this learning project, remove the
+entire local cluster after the session instead:
+
+```bash
+kind delete cluster --name <cluster-name>
+```
 
 ## Validate
 
