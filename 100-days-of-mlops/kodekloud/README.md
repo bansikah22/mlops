@@ -12,6 +12,7 @@ Progress and original solutions for the KodeKloud course.
 | 006 | Fix a Broken Ruff and Black Configuration | Completed | [Solution](Day006%20-%20Fix%20a%20Broken%20Ruff%20and%20Black%20Configuration/solution.md) |
 | 007 | Test and Package the Fraud-Detection Module | Completed | [Solution](Day007%20-%20Test%20and%20Package%20the%20Fraud-Detection%20Module/solution.md) |
 | 008 | Fix a Broken pre-commit Configuration | Completed | [Solution](Day008%20-%20Fix%20a%20Broken%20pre-commit%20Configuration/solution.md) |
+| 009 | Fix a Broken Cookiecutter Template for ML Projects | Completed | [Solution](Day009%20-%20Fix%20a%20Broken%20Cookiecutter%20Template%20for%20ML%20Projects/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
