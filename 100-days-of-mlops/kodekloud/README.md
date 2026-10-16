@@ -15,6 +15,7 @@ Progress and original solutions for the KodeKloud course.
 | 009 | Fix a Broken Cookiecutter Template for ML Projects | Completed | [Solution](Day009%20-%20Fix%20a%20Broken%20Cookiecutter%20Template%20for%20ML%20Projects/solution.md) |
 | 010 | Initialize DVC in an Existing Git Repository | Completed | [Solution](Day010%20-%20Initialize%20DVC%20in%20an%20Existing%20Git%20Repository/solution.md) |
 | 011 | Track a Dataset with DVC | Completed | [Solution](Day011%20-%20Track%20a%20Dataset%20with%20DVC/solution.md) |
+| 012 | Fix a Broken DVC Remote and Push to SeaweedFS | Completed | [Solution](Day012%20-%20Fix%20a%20Broken%20DVC%20Remote%20and%20Push%20to%20SeaweedFS/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
