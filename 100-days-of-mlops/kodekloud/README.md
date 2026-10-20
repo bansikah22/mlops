@@ -18,6 +18,7 @@ Progress and original solutions for the KodeKloud course.
 | 012 | Fix a Broken DVC Remote and Push to SeaweedFS | Completed | [Solution](Day012%20-%20Fix%20a%20Broken%20DVC%20Remote%20and%20Push%20to%20SeaweedFS/solution.md) |
 | 013 | Pull DVC-Tracked Data from Remote | Completed | [Solution](Day013%20-%20Pull%20DVC-Tracked%20Data%20from%20Remote/solution.md) |
 | 014 | Create a DVC Pipeline for Data Processing | Completed | [Solution](Day014%20-%20Create%20a%20DVC%20Pipeline%20for%20Data%20Processing/solution.md) |
+| 015 | Parameterize a DVC Pipeline | Completed | [Solution](Day015%20-%20Parameterize%20a%20DVC%20Pipeline/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
