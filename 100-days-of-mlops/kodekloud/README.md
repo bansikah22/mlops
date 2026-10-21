@@ -19,6 +19,7 @@ Progress and original solutions for the KodeKloud course.
 | 013 | Pull DVC-Tracked Data from Remote | Completed | [Solution](Day013%20-%20Pull%20DVC-Tracked%20Data%20from%20Remote/solution.md) |
 | 014 | Create a DVC Pipeline for Data Processing | Completed | [Solution](Day014%20-%20Create%20a%20DVC%20Pipeline%20for%20Data%20Processing/solution.md) |
 | 015 | Parameterize a DVC Pipeline | Completed | [Solution](Day015%20-%20Parameterize%20a%20DVC%20Pipeline/solution.md) |
+| 016 | Track ML Metrics with DVC | Completed | [Solution](Day016%20-%20Track%20ML%20Metrics%20with%20DVC/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
