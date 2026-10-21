@@ -50,7 +50,6 @@ deterministic synthetic transactions
     -> report accuracy and F1 metrics
     -> push/pull DVC data through a remote
 ```
-
 Git will version scripts, configuration, DVC pointers, pipeline metadata,
 lockfiles, and metrics. DVC will manage the raw dataset, processed data, and
 model artifact through its cache and configured remote.
@@ -482,3 +481,42 @@ ignore rules keep out of Git. This avoids committing a path specific to this
 machine. The configured remote path is local to this computer; a clone needs
 the remote configured again before `dvc pull`. For team use, the next step is
 a shared S3-compatible object store with credentials supplied securely.
+
+## Milestone 8: Verify a Clean Clone
+
+Because the project lives inside the MLOps monorepo, clone the monorepo and
+then enter the DVC project subdirectory. A fresh clone does not contain the
+ignored virtual environment, DVC cache, raw CSV, or model binary.
+
+```bash
+clone_dir="$(mktemp -d /tmp/mlops-dvc-clone.XXXXXX)"
+git clone git@github.com:bansikah22/mlops.git "$clone_dir"
+cd "$clone_dir/learning/dvc/fraud-detection-mini-project"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+dvc remote add --local --default learning-local \
+    "$HOME/.cache/dvc/fraud-detection-mini-project"
+dvc pull
+dvc status --cloud
+dvc repro
+dvc status
+```
+
+The clone reconfigured the local-only remote because `.dvc/config.local` is
+intentionally not committed. `dvc pull` reported `5 files fetched and 5 files
+added`, restoring the raw CSV, processed datasets, and model. The remote was
+in sync. `dvc repro` then skipped the raw pointer and all three stages, and
+`dvc status` reported `Data and pipelines are up to date.`
+
+This demonstrates the split of responsibilities: Git supplies scripts,
+configuration, pointers, lockfile, and metrics; the DVC remote supplies the
+large files. The local remote works only on this computer; a real teammate
+needs an accessible shared remote. The temporary clone used for this check was
+removed after validation. After verifying the clone, return outside its
+directory and remove only the temporary clone created above:
+
+```bash
+cd /
+rm -rf "$clone_dir"
+```
