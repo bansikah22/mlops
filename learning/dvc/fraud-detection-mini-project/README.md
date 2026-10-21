@@ -1,5 +1,35 @@
 # DVC Fraud-Detection Mini-Project
 
+## Problem and Solution
+
+### The Problem
+
+Financial fraud detection is the task of identifying transactions that may be
+unauthorized or deceptive. Real systems learn from reviewed transactions and
+must handle changing fraud tactics, severe class imbalance, false alarms, and
+strict privacy and latency requirements.
+
+This learning project does **not** use real customer data or identify real
+fraud. Its generator creates synthetic transactions with a deliberately simple
+labeling rule: a transaction over 160 or in the `electronics` category gets
+an 18% probability of a positive `is_fraud` label; other transactions get a
+2% probability. This creates a repeatable, imperfect target for practicing
+classification and data processing. The positive labels are generated
+examples, not verified fraud cases.
+
+### The Solution
+
+The pipeline cleans the synthetic CSV, splits it reproducibly, and trains a
+Random Forest to predict the generated `is_fraud` label from transaction
+amount and category. It reports accuracy and F1 on the held-out test data.
+Accuracy can look strong when most rows are non-fraudulent, so F1 is included
+to make performance on the less common positive class visible. Neither score
+should be interpreted as evidence of real-world fraud-detection quality.
+
+The project's main learning problem is reproducibility: Git versions code and
+small metadata, while DVC versions datasets and model artifacts and connects
+the steps into a pipeline that can be rerun and inspected.
+
 ## Goal
 
 Learn DVC by building a small, reproducible fraud-detection workflow with
@@ -138,23 +168,26 @@ import project libraries.
 
 ## Tools and Libraries
 
-| Tool | What it does | Why this project uses it |
-| --- | --- | --- |
-| Git | Versions text files and records changes as commits. | Shares source code, configuration, DVC pointers, lockfiles, and metrics. |
-| DVC | Versions data by content hash, defines pipelines, tracks parameters and metrics, and transfers cached objects. | Makes the data-processing and training workflow reproducible without committing large data files to Git. |
-| Python 3 and `venv` | Run scripts in an isolated interpreter environment. | Keeps project dependencies separate from system Python and other workspace projects. |
-| pip | Installs Python packages from `requirements.txt`. | Recreates the libraries needed to run project stages. |
-| Mermaid | Renders text-defined diagrams in Markdown viewers that support Mermaid. | Keeps the architecture and stage flows versioned beside the explanation. |
+| Tool | What it is / does | Why we use it here | Alternatives and trade-offs |
+| --- | --- | --- | --- |
+| Git | Version control for source, configuration, and small text metadata. | Shares scripts, DVC pointers, pipeline definitions, lockfiles, and metrics without storing the raw CSV or model binary directly in normal Git history. | Other version-control systems exist, but this repository uses Git. Git LFS can store large files, but it does not define this DVC pipeline. |
+| DVC | Data Version Control: tracks content hashes, caches data and model outputs, defines stages, and communicates with remotes. | Makes large artifacts and their dependencies reproducible alongside Git-managed code. | Git LFS is simpler for large files but lacks DVC's pipeline/parameter model. lakeFS provides data-lake versioning; MLflow focuses more on experiment tracking and model lifecycle. These tools solve overlapping but different needs. |
+| Python 3 and `venv` | Python runs the stage scripts; `venv` creates an isolated package environment. | Prevents DVC and ML libraries from changing or conflicting with system Python and other projects. | Conda or `uv` can manage environments and packages. We use built-in `venv` to keep the first setup transparent. |
+| pip | Python package installer. | Installs the versions listed in `requirements.txt` into `.venv`. | Conda, `uv`, and Poetry also manage dependencies; pip is the standard low-friction option for this project. |
+| Mermaid | Text syntax that Markdown renderers can turn into diagrams. | Keeps architecture diagrams reviewable and versioned with the documentation. | Draw.io or other visual diagramming tools are useful for more complex layouts but store diagrams as separate graphical assets. |
 
 ### Python Libraries
 
-| Library | What it does | Why this project uses it |
-| --- | --- | --- |
-| NumPy | Provides arrays and random-number generation. | Generate varied synthetic transaction values from a fixed seed so repeated runs produce the same data. |
-| pandas | Provides labeled tabular data structures and CSV input/output. | Create, clean, transform, split, and inspect transaction datasets. |
-| scikit-learn | Provides machine-learning estimators and evaluation utilities. | Train the Random Forest model and calculate classification metrics. |
-| PyYAML | Reads and writes YAML configuration. | Load training parameters from `params.yaml` without hard-coding them in Python. |
-| joblib | Serializes Python objects efficiently. | Save and reload the trained scikit-learn model artifact. |
+| Library | What it is / does | Why we use it here | Alternatives and trade-offs |
+| --- | --- | --- | --- |
+| NumPy | Numerical arrays and random-number generation. | Generates synthetic amounts, categories, and labels from a fixed seed. | Python's `random` module works for simple randomness; NumPy is convenient for vectorized arrays and reproducible sampling. |
+| pandas | DataFrame-based tabular data manipulation and CSV I/O. | Cleans duplicate/missing rows, prepares features, and reads/writes each CSV stage. | Python's `csv` module is lighter for simple row processing; Polars is another fast DataFrame library. pandas is familiar and sufficient for this small dataset. |
+| scikit-learn | Classical machine-learning models, preprocessing, splitting, and evaluation. | Provides `RandomForestClassifier`, `train_test_split`, and accuracy/F1 metrics with a consistent API. | XGBoost/LightGBM are alternatives for boosted trees; PyTorch is useful for neural networks. A Random Forest keeps this small tabular example approachable. |
+| PyYAML | Loads YAML documents into Python objects. | Reads `n_estimators` from `params.yaml` so the model setting is not hard-coded. | JSON or TOML can store configuration; YAML matches DVC's common parameter-file workflow and is readable for this example. |
+| joblib | Serializes Python objects, including NumPy-heavy estimators. | Saves the fitted scikit-learn model as `models/model.pkl`. | `pickle` is built in but has similar trust/version constraints; formats such as ONNX can improve cross-runtime portability but require conversion and may not support every model operation. |
+
+Alternatives are not automatically interchangeable: choose based on dataset
+size, runtime, portability, team experience, and the feature you need to learn.
 
 Each stage script uses only the library work it needs. DVC itself is a
 command-line tool and Python package; it orchestrates the scripts rather than
@@ -162,16 +195,16 @@ replacing their data or model logic.
 
 ## Project Structure: File-by-File
 
-Files marked **later milestone** will be created as we build the workflow.
-Some files listed here are generated by DVC or the pipeline and should not be
-edited manually.
+Some files are generated by DVC or the pipeline and should not be edited
+manually. Files for future milestones are identified in the lifecycle column.
 
 | Path | Purpose | Versioning / lifecycle |
 | --- | --- | --- |
 | `README.md` | Project goal, architecture, libraries, commands, verification, and learning notes. | Git-tracked and updated throughout the project. |
 | `.gitignore` | Excludes `.venv`, Python caches, and other local-only files. | Git-tracked; does not replace DVC's per-data ignore rules. |
 | `requirements.txt` | Lists DVC and the Python libraries needed by scripts. | Git-tracked; used by pip to recreate the environment. |
-| `.dvc/config` | DVC project settings and, later, remote configuration. | Git-tracked; starts nearly empty. Do not place real credentials here. |
+| `.dvc/config` | Shared DVC project settings and portable remote configuration. | Git-tracked; do not put machine-specific paths or real credentials here. |
+| `.dvc/config.local` | Machine-specific DVC settings, such as this local remote path. | Ignored by DVC's internal Git rules; not shared or committed. |
 | `.dvc/.gitignore` | Excludes DVC's internal temporary and cache data from Git. | Generated by `dvc init`; Git-tracked. |
 | `.dvcignore` | Patterns DVC should skip while discovering project files. | Generated by `dvc init`; Git-tracked. |
 | `.dvc/cache/` | Local content-addressed copies of data and cached stage outputs. | DVC-managed and ignored by Git; rebuildable or fetchable from a remote. |
@@ -186,9 +219,9 @@ edited manually.
 | `src/data/split_data.py` | Creates repeatable train and test datasets. | Git-tracked; declared as a DVC stage dependency. |
 | `data/processed/clean_transactions.csv` | Cleaned dataset passed to the split stage. | Generated DVC output; not hand-edited. |
 | `data/processed/train.csv`, `test.csv` | Training and holdout datasets. | Generated DVC outputs; consumed by training/evaluation. |
-| `src/models/train.py` | Loads data and parameters, trains the classifier, and writes the model and metrics. | Git-tracked source code; added in a later milestone. |
-| `models/model.pkl` | Serialized trained classifier. | Generated model artifact managed by DVC; added in a later milestone. |
-| `metrics.json` | Small evaluation summary such as accuracy and F1. | DVC metric with `cache: false`, so Git can preserve and compare values; added later. |
+| `src/models/train.py` | Loads train/test data and parameters, trains/evaluates the classifier, and writes model and metrics. | Git-tracked source code; declared as the train-stage dependency. |
+| `models/model.pkl` | Serialized trained classifier. | Generated DVC output; stored in DVC cache and remote, not directly in Git. |
+| `metrics.json` | Small evaluation summary such as accuracy and F1. | Registered DVC metric with `cache: false`; Git can track and compare its values. |
 | `.venv/` | Local virtual environment containing installed tools and libraries. | Ignored by Git; recreate from `requirements.txt`. |
 
 In the monorepo root `.gitignore`, narrow exceptions expose this project's
@@ -196,8 +229,38 @@ In the monorepo root `.gitignore`, narrow exceptions expose this project's
 `data/raw/.gitignore` then excludes only the large raw CSV, leaving its pointer
 and source scripts available for Git tracking.
 
-The source files, pipeline, parameters, and exact outputs will be added
-milestone by milestone rather than generated all at once.
+## Commands: What They Do
+
+| Command | What it does | Why / what to inspect |
+| --- | --- | --- |
+| `python3 -m venv .venv` | Creates an isolated Python environment in `.venv`. | Keeps dependencies local to this learning project. |
+| `source .venv/bin/activate` | Adds the environment's executables to the current shell's `PATH`. | Ensures DVC's `python3` stage commands find pandas and scikit-learn in `.venv`. |
+| `python -m pip install -r requirements.txt` | Installs the listed packages into the active environment. | Recreates DVC and script dependencies; use `python -m pip` to bind pip to the selected interpreter. |
+| `.venv/bin/dvc init --subdir` | Initializes DVC in this folder while reusing the parent monorepo's Git repository. | Creates `.dvc/`, `.dvcignore`, and Git metadata without creating a nested `.git`. |
+| `.venv/bin/python src/data/generate_data.py` | Runs the deterministic synthetic-data generator. | Writes `data/raw/transactions.csv`; the fixed seed makes the result repeatable. |
+| `.venv/bin/dvc add data/raw/transactions.csv` | Hashes the CSV, stores content in the local DVC cache, writes a `.dvc` pointer, and updates a local `.gitignore`. | Keeps the file on disk while Git tracks the small pointer rather than the raw CSV. |
+| `head data/raw/transactions.csv` | Prints the first lines of the CSV. | A quick inspection for headers and sample records; it does not change data. |
+| `git check-ignore -v <path>` | Shows whether and which rule ignores a path. | Confirm the raw CSV is ignored and the pointer is not. |
+| `dvc dag` | Prints the pipeline dependency graph. | Shows the stage order implied by dependencies. |
+| `dvc repro` | Runs stale stages in dependency order and updates `dvc.lock`. | Reproduces outputs; a later unchanged run should skip stages. |
+| `dvc status` | Compares workspace dependencies/outputs with the last lockfile state. | Confirms whether stages are up to date; it does not run them. |
+| `dvc remote list` | Lists configured remotes and identifies the default. | Confirms which remote `dvc push` and `dvc pull` will use. |
+| `dvc remote add --local --default learning-local <path>` | Writes a default remote to `.dvc/config.local`. | Keeps this machine-specific absolute path out of Git-tracked `.dvc/config`. |
+| `dvc push` / `dvc pull` | Uploads or downloads DVC cache objects. | Shares or restores datasets and model outputs through the remote. |
+| `dvc status --cloud` | Compares local cached data with the configured remote. | Confirms the cache and remote contain the same required objects. |
+| `python3 src/models/train.py` | Prepares features, fits the model, evaluates it, and writes artifacts. | This is the command DVC invokes for the `train` stage when dependencies or parameters change. |
+| `dvc metrics show` | Reads registered metric files and displays their values. | Makes accuracy and F1 easy to inspect after training. |
+| `dvc remote add --local --default learning-local <path>` | Adds a default remote only to `.dvc/config.local`. | Keeps this machine-specific absolute path out of committed `.dvc/config`. |
+| `dvc push` / `dvc pull` | Uploads or retrieves DVC cache objects to/from the selected remote. | Shares large data and model artifacts while Git shares their pointers and pipeline metadata. |
+| `dvc status --cloud` | Compares local DVC cache content with the configured remote. | Verifies that required objects exist in both locations. |
+
+Commands beginning with `.venv/bin/` address the environment explicitly.
+After activation, the shorter `dvc` and `python3` commands should resolve to
+the same environment; `which python3` can confirm the selected executable.
+
+The parameterized training stage, model, metrics, and local remote are now
+implemented. The remaining milestones are clean-clone recovery and experiment
+comparison.
 
 ## Milestone 2: Initialize DVC
 
@@ -210,16 +273,15 @@ Git repository:
 
 DVC reported `Initialized DVC repository.` The command generated and staged:
 
-- `.dvc/config` for DVC project and remote configuration; it is empty until a
-    remote is configured.
+- `.dvc/config` stores shared settings and portable remote configuration; it
+    starts empty before a remote is added.
 - `.dvc/.gitignore` for DVC's internal temporary files.
 - `.dvcignore` with the starter guidance for DVC file-discovery exclusions.
 
 Both `git rev-parse --show-toplevel` from this directory and from the
 monorepo root resolve to the MLOps repository root. No nested `.git` directory
-was created. Git status shows the generated DVC files staged and the project
-README, `.gitignore`, `requirements.txt`, and roadmap untracked, ready to
-review at the next checkpoint.
+was created. DVC initially staged its generated metadata; those files were
+reviewed and included in the mini-project checkpoint commit.
 
 ## Milestone 3: Generate and Track Raw Data
 
@@ -259,12 +321,14 @@ test -f data/raw/transactions.csv.dvc
 cat data/raw/transactions.csv.dvc
 cat data/raw/.gitignore
 git check-ignore -v data/raw/transactions.csv
-git check-ignore -v data/raw/transactions.csv.dvc
+git check-ignore -v data/raw/transactions.csv.dvc || echo "DVC pointer is visible to Git"
 ```
 
-The raw CSV should be reported as ignored; the pointer command should produce
-no match. DVC's `md5` pointer value is its content identifier and is not the
-same checksum algorithm as `shasum -a 256`.
+The raw CSV should be reported as ignored. The pointer command should produce
+no ignore-rule match and print `DVC pointer is visible to Git`; `git check-ignore`
+returns nonzero for this expected, non-ignored case. DVC's `md5` pointer value
+is its content identifier and is not the same checksum algorithm as
+`shasum -a 256`.
 
 ## Milestone 4: Reproduce Processing and Split Stages
 
@@ -306,3 +370,115 @@ DVC ran `python3` from system `PATH`, where pandas was unavailable, and
 `process_data` failed with `ModuleNotFoundError: No module named 'pandas'`.
 Activating `.venv` before `dvc repro` fixed the issue; no Python code or data
 needed changing.
+
+## Milestone 5: Train a Parameterized Model
+
+### What the Training Stage Learns
+
+The input label is `is_fraud`. The trainer removes `transaction_id` because
+it is an identifier, removes `merchant` to keep this first model focused on
+simple numeric and category features, and removes `is_fraud` from the inputs
+because it is the answer the model is learning to predict. The remaining
+features are `amount` and the transaction `category`.
+
+`pd.get_dummies` converts the text category into separate numeric indicator
+columns. Since a category may appear in the train split but not the test
+split, the test columns are aligned to the training columns before prediction.
+
+### Add the Parameter and Train Stage
+
+`params.yaml` starts with:
+
+```yaml
+n_estimators: 100
+```
+
+`n_estimators` is the number of decision trees in the Random Forest. More trees
+can make predictions more stable but increase training time and model size. It
+is a parameter rather than a Python constant so DVC can detect its change.
+
+The `train` stage in `dvc.yaml` uses `python3 src/models/train.py`, depends on
+both train and test CSVs plus the training script, declares `n_estimators`
+under `params`, saves `models/model.pkl` as a regular DVC output, and registers
+`metrics.json` under `metrics` with `cache: false`.
+
+```bash
+source .venv/bin/activate
+cat params.yaml
+dvc repro
+dvc metrics show
+dvc status
+```
+
+The first training run reported:
+
+```text
+Trained RandomForestClassifier with n_estimators=100
+Evaluation metrics: {'accuracy': 0.9038, 'f1_score': 0.2581}
+```
+
+`accuracy` is the proportion of predictions that match the labels. `f1_score`
+balances precision and recall for the positive class. The cleaned data has 57
+positive rows among 1,191 total, so a high accuracy can coexist with a much
+lower F1. That is why we report both. The scores describe this synthetic
+exercise only; they are not a real-world model-quality claim.
+
+`dvc metrics show` displayed both values, `dvc status` reported that data and
+pipelines were up to date, and `models/model.pkl` was created. `metrics.json`
+has `cache: false`, making it a small Git-versionable report rather than a
+DVC-cached large artifact. The model remains a DVC-managed output.
+
+### Demonstrate Parameter-Driven Retraining
+
+Change the one-line `params.yaml` value to 200, save it, then rerun:
+
+```bash
+printf 'n_estimators: 200\n' > params.yaml
+dvc repro
+```
+
+DVC skipped `process_data` and `split_data`, and reran only `train`. The
+training output confirmed `n_estimators=200`; `dvc.lock` recorded 200. The
+reported metrics remained `accuracy: 0.9038` and `f1_score: 0.2581` on this
+run, demonstrating that a parameter can change and retraining can occur
+without necessarily changing rounded metrics.
+
+Restore the planned baseline value and reproduce it from DVC's cache:
+
+```bash
+printf 'n_estimators: 100\n' > params.yaml
+dvc repro
+dvc status
+```
+
+DVC checked out the cached 100-tree model instead of retraining, restored
+`n_estimators: 100` to `dvc.lock`, and reported the pipeline up to date. The
+project is left at this baseline for the next milestone.
+
+## Milestone 7: Configure and Push to a Local Remote
+
+A DVC **remote** is storage for sharing cache objects; it is separate from
+both Git and DVC's local cache. For this first exercise, the remote is a local
+directory outside the repository. Its absolute path is machine-specific, so
+the remote is configured in `.dvc/config.local` rather than the shared,
+Git-tracked `.dvc/config`.
+
+```bash
+source .venv/bin/activate
+mkdir -p "$HOME/.cache/dvc/fraud-detection-mini-project"
+dvc remote add --local --default learning-local \
+    "$HOME/.cache/dvc/fraud-detection-mini-project"
+dvc remote list
+dvc push
+dvc status --cloud
+```
+
+DVC selected `learning-local` as the default, pushed five objects, and
+reported `Cache and remote 'learning-local' are in sync.` The remote directory
+contained five objects. No credentials are needed for this local remote.
+
+`--local` writes the remote settings to `.dvc/config.local`, which DVC's own
+ignore rules keep out of Git. This avoids committing a path specific to this
+machine. The configured remote path is local to this computer; a clone needs
+the remote configured again before `dvc pull`. For team use, the next step is
+a shared S3-compatible object store with credentials supplied securely.

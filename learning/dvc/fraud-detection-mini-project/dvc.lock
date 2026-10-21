@@ -36,3 +36,30 @@ stages:
       hash: md5
       md5: 49192f774467d8aed102a9bf5319418c
       size: 37557
+  train:
+    cmd: python3 src/models/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 601170ed280fb7bd7272edf02dc6bd8b
+      size: 9437
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 49192f774467d8aed102a9bf5319418c
+      size: 37557
+    - path: src/models/train.py
+      hash: md5
+      md5: b712a3fa9aa8ee4e255af6168824e501
+      size: 1886
+    params:
+      params.yaml:
+        n_estimators: 100
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 65c41190cc2c004bd9df4d470003441e
+      size: 47
+    - path: models/model.pkl
+      hash: md5
+      md5: f408ae9a2c024e51b3494347bdee1272
+      size: 1135273

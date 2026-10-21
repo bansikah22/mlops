@@ -15,3 +15,17 @@ stages:
     outs:
       - data/processed/train.csv
       - data/processed/test.csv
+
+  train:
+    cmd: python3 src/models/train.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/models/train.py
+    params:
+      - n_estimators
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics.json:
+          cache: false

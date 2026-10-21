@@ -194,40 +194,55 @@ artifact is cached by DVC.
 ### 7. Configure a Local Learning Remote
 
 For the first remote exercise, use a local directory outside the mini-project
-and outside the main Git repository. Configure it as the default remote, then
-push DVC data:
+and outside the main Git repository. Configure it as the default remote in
+local-only config so its machine-specific absolute path is not committed:
 
 ```bash
-dvc remote add -d local <absolute-path-outside-the-repository>
+mkdir -p "$HOME/.cache/dvc/fraud-detection-mini-project"
+dvc remote add --local --default learning-local \
+  "$HOME/.cache/dvc/fraud-detection-mini-project"
 dvc remote list
 dvc push
 dvc status --cloud
 ```
 
-Keep the placeholder out of the literal command: substitute a real absolute
-directory path. Do not use real credentials. A later optional extension can
-replace this with a separately configured S3-compatible remote.
+The local-only remote is stored in `.dvc/config.local`, which is not shared
+with a clone. Reconfigure the same path in the clone before pulling. Do not
+use real credentials. A later optional extension can replace this with a
+shared S3-compatible remote.
 
 **Check:** DVC uploads the cache objects and reports the remote synchronized.
 
 ### 8. Verify a Clean Clone
 
-Clone the project to a temporary directory, pull DVC data, and reproduce the
-pipeline:
+First commit the completed mini-project files from the monorepo root so the
+clone contains the pointer files, `dvc.yaml`, `dvc.lock`, parameters, metrics,
+scripts, and requirements. Then clone the **monorepo**; this DVC project is a
+subdirectory, not a standalone Git repository:
 
 ```bash
-git clone <project-repository> /tmp/fraud-detection-dvc-clone
-cd /tmp/fraud-detection-dvc-clone
+git clone <monorepo-url> /tmp/mlops-dvc-clone
+cd /tmp/mlops-dvc-clone/learning/dvc/fraud-detection-mini-project
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+dvc remote add --local --default learning-local \
+  "$HOME/.cache/dvc/fraud-detection-mini-project"
 dvc pull
 dvc repro
 dvc status
 ```
 
-For a local remote, ensure the clone can resolve the configured remote path.
-Explain why a machine-independent shared remote is needed for a real team.
+Replace `<monorepo-url>` with the Git URL for this MLOps repository. The local
+remote configuration is intentionally not in Git, so add it again in the
+clone. Here it points to the original project's local remote directory on the
+same computer. A real teammate needs a shared remote and securely configured
+access instead of this machine-local path.
 
 **Check:** tracked data and outputs can be restored from Git metadata and the
-DVC remote without copying generated files by hand.
+DVC remote without copying generated files by hand. `dvc repro` should find
+the stages current, and `dvc status` should report everything up to date.
+Remove only the exact temporary clone directory when finished.
 
 ### 9. Compare Metric History and Experiments
 
