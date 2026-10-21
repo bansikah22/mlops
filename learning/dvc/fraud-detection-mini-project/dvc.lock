@@ -53,7 +53,7 @@ stages:
       size: 1886
     params:
       params.yaml:
-        n_estimators: 100
+        n_estimators: 200
     outs:
     - path: metrics.json
       hash: md5
@@ -61,5 +61,5 @@ stages:
       size: 47
     - path: models/model.pkl
       hash: md5
-      md5: f408ae9a2c024e51b3494347bdee1272
-      size: 1135273
+      md5: f7798a22adcfef65d9de7dce9e4a176b
+      size: 2294153
