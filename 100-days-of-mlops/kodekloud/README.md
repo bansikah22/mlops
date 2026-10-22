@@ -20,6 +20,7 @@ Progress and original solutions for the KodeKloud course.
 | 014 | Create a DVC Pipeline for Data Processing | Completed | [Solution](Day014%20-%20Create%20a%20DVC%20Pipeline%20for%20Data%20Processing/solution.md) |
 | 015 | Parameterize a DVC Pipeline | Completed | [Solution](Day015%20-%20Parameterize%20a%20DVC%20Pipeline/solution.md) |
 | 016 | Track ML Metrics with DVC | Completed | [Solution](Day016%20-%20Track%20ML%20Metrics%20with%20DVC/solution.md) |
+| 017 | Run and Compare DVC Experiments | Completed | [Solution](Day017%20-%20Run%20and%20Compare%20DVC%20Experiments/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
