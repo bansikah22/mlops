@@ -21,6 +21,7 @@ Progress and original solutions for the KodeKloud course.
 | 015 | Parameterize a DVC Pipeline | Completed | [Solution](Day015%20-%20Parameterize%20a%20DVC%20Pipeline/solution.md) |
 | 016 | Track ML Metrics with DVC | Completed | [Solution](Day016%20-%20Track%20ML%20Metrics%20with%20DVC/solution.md) |
 | 017 | Run and Compare DVC Experiments | Completed | [Solution](Day017%20-%20Run%20and%20Compare%20DVC%20Experiments/solution.md) |
+| 018 | Version Datasets and Models Across Git Branches | Completed | [Solution](Day018%20-%20Version%20Datasets%20and%20Models%20Across%20Git%20Branches/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
