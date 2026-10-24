@@ -22,6 +22,7 @@ Progress and original solutions for the KodeKloud course.
 | 016 | Track ML Metrics with DVC | Completed | [Solution](Day016%20-%20Track%20ML%20Metrics%20with%20DVC/solution.md) |
 | 017 | Run and Compare DVC Experiments | Completed | [Solution](Day017%20-%20Run%20and%20Compare%20DVC%20Experiments/solution.md) |
 | 018 | Version Datasets and Models Across Git Branches | Completed | [Solution](Day018%20-%20Version%20Datasets%20and%20Models%20Across%20Git%20Branches/solution.md) |
+| 019 | Complete a Production DVC Pipeline with SeaweedFS Remote | Completed | [Solution](Day019%20-%20Complete%20a%20Production%20DVC%20Pipeline%20with%20SeaweedFS%20Remote/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
