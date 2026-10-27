@@ -25,6 +25,7 @@ Progress and original solutions for the KodeKloud course.
 | 019 | Complete a Production DVC Pipeline with SeaweedFS Remote | Completed | [Solution](Day019%20-%20Complete%20a%20Production%20DVC%20Pipeline%20with%20SeaweedFS%20Remote/solution.md) |
 | 020 | Start the MLflow Tracking Server | Completed | [Solution](Day020%20-%20Start%20the%20MLflow%20Tracking%20Server/solution.md) |
 | 021 | Log an ML Experiment to MLflow | Completed | [Solution](Day021%20-%20Log%20an%20ML%20Experiment%20to%20MLflow/solution.md) |
+| 022 | Create and Organize MLflow Experiments | Completed | [Solution](Day022%20-%20Create%20and%20Organize%20MLflow%20Experiments/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
