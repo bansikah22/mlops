@@ -27,6 +27,7 @@ Progress and original solutions for the KodeKloud course.
 | 021 | Log an ML Experiment to MLflow | Completed | [Solution](Day021%20-%20Log%20an%20ML%20Experiment%20to%20MLflow/solution.md) |
 | 022 | Create and Organize MLflow Experiments | Completed | [Solution](Day022%20-%20Create%20and%20Organize%20MLflow%20Experiments/solution.md) |
 | 023 | Search, Compare, and Triage MLflow Runs | Completed | [Solution](Day023%20-%20Search%2C%20Compare%2C%20and%20Triage%20MLflow%20Runs/solution.md) |
+| 024 | Enable MLflow Autologging | Completed | [Solution](Day024%20-%20Enable%20MLflow%20Autologging/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
