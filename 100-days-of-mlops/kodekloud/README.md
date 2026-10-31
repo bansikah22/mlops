@@ -29,7 +29,7 @@ Progress and original solutions for the KodeKloud course.
 | 023 | Search, Compare, and Triage MLflow Runs | Completed | [Solution](Day023%20-%20Search%2C%20Compare%2C%20and%20Triage%20MLflow%20Runs/solution.md) |
 | 024 | Enable MLflow Autologging | Completed | [Solution](Day024%20-%20Enable%20MLflow%20Autologging/solution.md) |
 | 025 | Register, Version, and Manage Model Lifecycle | Completed | [Solution](Day025%20-%20Register%2C%20Version%2C%20and%20Manage%20Model%20Lifecycle/solution.md) |
-| 026 | Log a Model with a Signature and Validate Inputs | In progress | [Solution](Day026%20-%20Log%20a%20Model%20with%20a%20Signature%20and%20Validate%20Inputs/solution.md) |
+| 026 | Log a Model with a Signature and Validate Inputs | Completed | [Solution](Day026%20-%20Log%20a%20Model%20with%20a%20Signature%20and%20Validate%20Inputs/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
