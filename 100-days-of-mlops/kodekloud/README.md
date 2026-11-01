@@ -30,6 +30,7 @@ Progress and original solutions for the KodeKloud course.
 | 024 | Enable MLflow Autologging | Completed | [Solution](Day024%20-%20Enable%20MLflow%20Autologging/solution.md) |
 | 025 | Register, Version, and Manage Model Lifecycle | Completed | [Solution](Day025%20-%20Register%2C%20Version%2C%20and%20Manage%20Model%20Lifecycle/solution.md) |
 | 026 | Log a Model with a Signature and Validate Inputs | Completed | [Solution](Day026%20-%20Log%20a%20Model%20with%20a%20Signature%20and%20Validate%20Inputs/solution.md) |
+| 027 | Load Model from Registry with Custom Preprocessing | Completed | [Solution](Day027%20-%20Load%20Model%20from%20Registry%20with%20Custom%20Preprocessing/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
