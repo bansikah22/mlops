@@ -31,6 +31,7 @@ Progress and original solutions for the KodeKloud course.
 | 025 | Register, Version, and Manage Model Lifecycle | Completed | [Solution](Day025%20-%20Register%2C%20Version%2C%20and%20Manage%20Model%20Lifecycle/solution.md) |
 | 026 | Log a Model with a Signature and Validate Inputs | Completed | [Solution](Day026%20-%20Log%20a%20Model%20with%20a%20Signature%20and%20Validate%20Inputs/solution.md) |
 | 027 | Load Model from Registry with Custom Preprocessing | Completed | [Solution](Day027%20-%20Load%20Model%20from%20Registry%20with%20Custom%20Preprocessing/solution.md) |
+| 028 | Fix a Broken MLflow Project and Re-Run It | Completed | [Solution](Day028%20-%20Fix%20a%20Broken%20MLflow%20Project%20and%20Re-Run%20It/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
