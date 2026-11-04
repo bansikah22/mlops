@@ -33,6 +33,7 @@ Progress and original solutions for the KodeKloud course.
 | 027 | Load Model from Registry with Custom Preprocessing | Completed | [Solution](Day027%20-%20Load%20Model%20from%20Registry%20with%20Custom%20Preprocessing/solution.md) |
 | 028 | Fix a Broken MLflow Project and Re-Run It | Completed | [Solution](Day028%20-%20Fix%20a%20Broken%20MLflow%20Project%20and%20Re-Run%20It/solution.md) |
 | 029 | Fix MLflow's Remote Artifact-Store Wiring (PostgreSQL + SeaweedFS) | Completed | [Solution](Day029%20-%20Fix%20MLflow%27s%20Remote%20Artifact-Store%20Wiring%20%28PostgreSQL%20%2B%20SeaweedFS%29/solution.md) |
+| 030 | End-to-End MLflow: Register, Serve, and Monitor the Champion | Completed | [Solution](Day030%20-%20End-to-End%20MLflow%20-%20Register%2C%20Serve%2C%20and%20Monitor%20the%20Champion/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
