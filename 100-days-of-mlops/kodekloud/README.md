@@ -36,6 +36,7 @@ Progress and original solutions for the KodeKloud course.
 | 030 | End-to-End MLflow: Register, Serve, and Monitor the Champion | Completed | [Solution](Day030%20-%20End-to-End%20MLflow%20-%20Register%2C%20Serve%2C%20and%20Monitor%20the%20Champion/solution.md) |
 | 031 | Fix a Broken Config-Driven Training Setup | Completed | [Solution](Day031%20-%20Fix%20a%20Broken%20Config-Driven%20Training%20Setup/solution.md) |
 | 032 | Make a Training Script Reproducible (Seed Discipline) | Completed | [Solution](Day032%20-%20Make%20a%20Training%20Script%20Reproducible%20%28Seed%20Discipline%29/solution.md) |
+| 033 | Fix a Broken Evaluation Script and Metrics Report | Completed | [Solution](Day033%20-%20Fix%20a%20Broken%20Evaluation%20Script%20and%20Metrics%20Report/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
