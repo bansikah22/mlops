@@ -38,6 +38,7 @@ Progress and original solutions for the KodeKloud course.
 | 032 | Make a Training Script Reproducible (Seed Discipline) | Completed | [Solution](Day032%20-%20Make%20a%20Training%20Script%20Reproducible%20%28Seed%20Discipline%29/solution.md) |
 | 033 | Fix a Broken Evaluation Script and Metrics Report | Completed | [Solution](Day033%20-%20Fix%20a%20Broken%20Evaluation%20Script%20and%20Metrics%20Report/solution.md) |
 | 034 | Fix a Broken Cross-Validation Loop (Stratified + Aggregates) | Completed | [Solution](Day034%20-%20Fix%20a%20Broken%20Cross-Validation%20Loop%20%28Stratified%20%2B%20Aggregates%29/solution.md) |
+| 035 | Fix a Broken Optuna Tuner with MLflow Logging | Completed | [Solution](Day035%20-%20Fix%20a%20Broken%20Optuna%20Tuner%20with%20MLflow%20Logging/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
