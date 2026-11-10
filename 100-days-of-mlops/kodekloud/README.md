@@ -39,6 +39,7 @@ Progress and original solutions for the KodeKloud course.
 | 033 | Fix a Broken Evaluation Script and Metrics Report | Completed | [Solution](Day033%20-%20Fix%20a%20Broken%20Evaluation%20Script%20and%20Metrics%20Report/solution.md) |
 | 034 | Fix a Broken Cross-Validation Loop (Stratified + Aggregates) | Completed | [Solution](Day034%20-%20Fix%20a%20Broken%20Cross-Validation%20Loop%20%28Stratified%20%2B%20Aggregates%29/solution.md) |
 | 035 | Fix a Broken Optuna Tuner with MLflow Logging | Completed | [Solution](Day035%20-%20Fix%20a%20Broken%20Optuna%20Tuner%20with%20MLflow%20Logging/solution.md) |
+| 036 | Fix a Multi-Model Bake-Off in the MLflow Compare View | Completed | [Solution](Day036%20-%20Fix%20a%20Multi-Model%20Bake-Off%20in%20the%20MLflow%20Compare%20View/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
