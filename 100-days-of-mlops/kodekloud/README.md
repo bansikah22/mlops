@@ -41,6 +41,7 @@ Progress and original solutions for the KodeKloud course.
 | 035 | Fix a Broken Optuna Tuner with MLflow Logging | Completed | [Solution](Day035%20-%20Fix%20a%20Broken%20Optuna%20Tuner%20with%20MLflow%20Logging/solution.md) |
 | 036 | Fix a Multi-Model Bake-Off in the MLflow Compare View | Completed | [Solution](Day036%20-%20Fix%20a%20Multi-Model%20Bake-Off%20in%20the%20MLflow%20Compare%20View/solution.md) |
 | 037 | Fix a Four-Stage Training Pipeline's Inter-Stage Wiring | Completed | [Solution](Day037%20-%20Fix%20a%20Four-Stage%20Training%20Pipeline%27s%20Inter-Stage%20Wiring/solution.md) |
+| 038 | Fix a Parallel-Training Bake-Off (n_jobs Backend) | Completed | [Solution](Day038%20-%20Fix%20a%20Parallel-Training%20Bake-Off%20%28n_jobs%20Backend%29/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
