@@ -43,6 +43,7 @@ Progress and original solutions for the KodeKloud course.
 | 037 | Fix a Four-Stage Training Pipeline's Inter-Stage Wiring | Completed | [Solution](Day037%20-%20Fix%20a%20Four-Stage%20Training%20Pipeline%27s%20Inter-Stage%20Wiring/solution.md) |
 | 038 | Fix a Parallel-Training Bake-Off (n_jobs Backend) | Completed | [Solution](Day038%20-%20Fix%20a%20Parallel-Training%20Bake-Off%20%28n_jobs%20Backend%29/solution.md) |
 | 039 | Make a PyTorch Trainer Device-Aware with Checkpointing | Completed | [Solution](Day039%20-%20Make%20a%20PyTorch%20Trainer%20Device-Aware%20with%20Checkpointing/solution.md) |
+| 040 | Fix and Complete a Five-Stage Training Capstone | Completed | [Solution](Day040%20-%20Fix%20and%20Complete%20a%20Five-Stage%20Training%20Capstone/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
