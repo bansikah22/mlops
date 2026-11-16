@@ -44,6 +44,7 @@ Progress and original solutions for the KodeKloud course.
 | 038 | Fix a Parallel-Training Bake-Off (n_jobs Backend) | Completed | [Solution](Day038%20-%20Fix%20a%20Parallel-Training%20Bake-Off%20%28n_jobs%20Backend%29/solution.md) |
 | 039 | Make a PyTorch Trainer Device-Aware with Checkpointing | Completed | [Solution](Day039%20-%20Make%20a%20PyTorch%20Trainer%20Device-Aware%20with%20Checkpointing/solution.md) |
 | 040 | Fix and Complete a Five-Stage Training Capstone | Completed | [Solution](Day040%20-%20Fix%20and%20Complete%20a%20Five-Stage%20Training%20Capstone/solution.md) |
+| 041 | Scaffold a Feast Feature Repository and Build a Training Set | Completed | [Solution](Day041%20-%20Scaffold%20a%20Feast%20Feature%20Repository%20and%20Build%20a%20Training%20Set/solution.md) |
 Create each solution in a human-readable `Day### - Exercise Title/` directory
 containing `solution.md`. The walkthrough must cover the concepts, exact
 commands, verification, cleanup where relevant, and useful references. Update
